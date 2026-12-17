@@ -90,4 +90,4 @@ Mac / Linux: use `python3` and `echo $?`.
 
 ## Author
 
-Matthew Gray (`cutterofstones`) — built for learning and job applications.
+cutterofstones
