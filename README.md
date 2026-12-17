@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/cutterofstones/sql-remediation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/cutterofstones/sql-remediation-lab/actions/workflows/ci.yml)
 
+**Why it matters:** practice production firefighting discipline on dirty data: **detect → dry-run → apply → verify**, with exit codes automation can trust.
+
 **Ops-style SQL firefighting lab:** seed a dirty SQLite database, **detect** issues, **dry-run** a plan, **apply** idempotent fixes transactionally, then **verify** the DB is clean.
 
 Sanitised portfolio data only — not from any employer system.
@@ -16,6 +18,13 @@ Sanitised portfolio data only — not from any employer system.
 | Prove the fire is out | `verify` (exit 0) |
 
 Same habit as real platform work: **detect → plan → apply → verify**, with exit codes automation/CI can use.
+
+
+## Demo output
+
+![detect → dry-run → verify](docs/detect-dryrun.png)
+
+*CI-tested flow: seed intentional bad rows, fail `detect` (exit 1), plan with `dry-run`, `apply`, then `verify` (exit 0).*
 
 ## Finding types (seeded)
 
