@@ -18,6 +18,10 @@ jobs:
       - name: Seed → detect → apply → verify (fresh DB)
         run: |
           python src/cli.py --db data/ci.db seed
-          python src/cli.py --db data/ci.db detect; test $? -eq 1
+          set +e
+          python src/cli.py --db data/ci.db detect
+          code=$?
+          set -e
+          test "$code" -eq 1
           python src/cli.py --db data/ci.db apply
           python src/cli.py --db data/ci.db verify
